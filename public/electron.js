@@ -1,6 +1,5 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
-const isDev = require('electron-is-dev');
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -14,11 +13,7 @@ function createWindow() {
     title: 'Peckora Surge'
   });
 
-  win.loadURL(
-    isDev
-      ? 'http://localhost:3000'
-      : `file://${path.join(__dirname, '../build/index.html')}`
-  );
+  win.loadFile(path.join(__dirname, '../build/index.html'));
   
   win.setMenuBarVisibility(false);
 }
